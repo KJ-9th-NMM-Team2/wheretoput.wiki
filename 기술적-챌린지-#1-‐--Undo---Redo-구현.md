@@ -42,13 +42,12 @@
 구현된 해결책:
 
 - 드래그 완료 시점에만 히스토리 저장
+- 드래그가 실제로 끝났을 때만 실행
 
 ```jsx
 // useHistoryDrag.ts:63-107
 const endDragMove = useCallback((furnitureId: string, finalPosition: Position) => {
 ```
-
-드래그가 실제로 끝났을 때만 실행
 
 ```jsx
 
@@ -68,7 +67,7 @@ if (hasChanged) {
 }}, [addHistoryWithDelay]);
 ```
 
-1. 가구별 독립적인 1초 디바운싱
+### 가구별 독립적인 1초 디바운싱
 
 ```jsx
 // useHistoryDrag.ts:30-44
@@ -86,13 +85,13 @@ timersRef.current[furnitureId] = setTimeout(() => {
 }, [addAction, debounceDelay]);
 ```
 
-1. 연속 조작의 그룹화
+### 연속 조작의 그룹화
 - 이동/회전/스케일이 각각 독립적으로 디바운싱 처리
 - 같은 가구의 연속된 조작은 마지막 조작만 히스토리에 기록
 - 여러 가구 동시 조작 시에도 각각 독립적으로 처리
 
 
-1. 변화 감지를 통한 불필요한 히스토리 방지
+### 변화 감지를 통한 불필요한 히스토리 방지
 
 ```jsx
 // 실제 위치 변화가 있었을 때만 히스토리 저장

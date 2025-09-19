@@ -37,10 +37,9 @@ draco({
 
 ### 트러블슈팅 #1: DRACO WASM 모듈 경로 문제
 문제 상황:
-
-로컬 개발환경과 배포환경 간 DRACO WASM 파일 경로 불일치
-node_modules/draco3d/ 경로가 배포 시 접근 불가능한 경우 발생
-결과적으로 압축 프로세스 전체 실패
+- 로컬 개발환경과 배포환경 간 DRACO WASM 파일 경로 불일치
+- node_modules/draco3d/ 경로가 배포 시 접근 불가능한 경우 발생
+- 결과적으로 압축 프로세스 전체 실패
 
 해결 방법:
 ```typescript

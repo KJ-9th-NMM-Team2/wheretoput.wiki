@@ -74,4 +74,4 @@ const compressionRatio = (
 
 성능 지표: 일반적으로 60-80% 압축률 달성 가능 (텍스처 + DRACO 조합)
 
-<img width="222" height="112" alt="Screenshot 2025-09-19 at 10 03 36 PM" src="https://github.com/user-attachments/assets/976af484-589d-4f0c-a2a9-ea3d1e2b908f" />
+<img width="400" height="150" alt="Screenshot 2025-09-19 at 10 03 36 PM" src="https://github.com/user-attachments/assets/976af484-589d-4f0c-a2a9-ea3d1e2b908f" />

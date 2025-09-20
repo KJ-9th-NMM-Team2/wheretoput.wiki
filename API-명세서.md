@@ -8,7 +8,7 @@
 
 <img width="100%" alt="Screenshot 2025-09-20 at 11 31 26 AM" src="https://github.com/user-attachments/assets/988d220e-789a-4fbf-9ea6-f3c988f312a8" />
 
-<img width="100%" alt="Screenshot 2025-09-20 at 11 31 54 AM" src="https://githgub.com/user-attachments/assets/cf668a9f-01c3-4bea-8bc2-8f994be5cbc7" />
+<img width="100%" alt="Screenshot 2025-09-20 at 11 31 54 AM" src="https://github.com/user-attachments/assets/cf668a9f-01c3-4bea-8bc2-8f994be5cbc7" />
 
 <img width="100%" alt="Screenshot 2025-09-20 at 11 32 09 AM" src="https://github.com/user-attachments/assets/7f28c3d2-e569-4e46-aadf-a4a6d9a779a9" />
 

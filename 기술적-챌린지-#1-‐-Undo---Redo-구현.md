@@ -1,6 +1,6 @@
 # 히스토리 (`Redo`/ `Undo` ) 기능 구현
 
-<img width="548" height="155" alt="트러블슈팅" src="https://github.com/user-attachments/assets/845031a5-7739-4cba-9ddf-ea6d090118cb" />
+<img width="548" height="155" alt="트러블슈팅" src="https://github.com/user-attachments/assets/d69b5399-f9f7-4f5e-b71d-8919ecf59f87" />
 
 
 ### 트러블슈팅 #1

@@ -1,9 +1,9 @@
-## GLB 파일 압축
+# GLB 파일 압축
 - gltf-transform 라이브러리를 활용한 종합적 3D 모델 최적화 시스템
 
 ---
 
-### 압축 최적화 전략
+## 압축 최적화 전략
 1. 텍스처 압축: PNG → WebP 변환
 ```typescript
 textureCompress({

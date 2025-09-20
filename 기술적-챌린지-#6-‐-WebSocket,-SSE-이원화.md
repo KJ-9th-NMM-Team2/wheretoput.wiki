@@ -33,6 +33,66 @@
 
 - 다중 탭: 탭별로 독립적인 SSE 연결, WebSocket은 필요 시에만 연결
 
+# 실제 구현
+**서버 측(WebSocket → 방내 브로드캐스트 + SSE 알림)**
+```typescript
+// socket/src/chat/chat.gateway.ts
+@WebSocketGateway({ namespace: '/', cors: { origin: [/^http:\/\/localhost:\d+$/, 'https://wheretoput.store'], credentials: true }})
+export class ChatGateway {
+  @WebSocketServer() server: Server;
+
+  @SubscribeMessage('send')
+  async onSend(@MessageBody() body: SendPayload, @ConnectedSocket() socket: Socket) {
+    const userId = socket.data?.userId;
+    const saved = await this.prisma.chat_messages.create({ data: { chat_room_id: body.roomId, user_id: userId, content: body.content } });
+
+    this.server.to(body.roomId).emit('message', { id: saved.id, roomId: body.roomId, senderId: userId, content: body.content, createdAt: new Date().toISOString() });
+
+    await fetch(`${process.env.EC2_HOST_NEXT}/api/chat/sse/notify`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'room_update', roomId: body.roomId, message: body.content, lastMessageAt: new Date().toISOString(), lastMessageSenderId: userId })
+    }).catch(() => {});
+  }
+}
+```
+**서버 측(SSE 엔드포인트)**
+```typescript
+// next/app/api/chat/sse/route.ts
+global.__chatConns ??= new Map<string, ReadableStreamDefaultController[]>();
+export async function GET() {
+  const userId = (await auth())?.user?.id; if (!userId) return new Response('Unauthorized', { status: 401 });
+  const enc = new TextEncoder();
+  const stream = new ReadableStream({
+    start(c) {
+      (global.__chatConns.get(userId) ?? global.__chatConns.set(userId, []).get(userId)!).push(c);
+      c.enqueue(enc.encode(`data: ${JSON.stringify({ type:'connected', ts: Date.now() })}\n\n`));
+      const iv = setInterval(() => c.enqueue(enc.encode(`data: ${JSON.stringify({ type:'keep-alive', ts: Date.now() })}\n\n`)), 30_000);
+    }
+  });
+  return new Response(stream, { headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'Connection': 'keep-alive', 'X-Accel-Buffering':'no' }});
+}
+export function broadcastToChatUsers(data: ChatSSEMessage) {
+  const enc = new TextEncoder(); for (const [, list] of global.__chatConns) for (const c of list) c.enqueue(enc.encode(`data: ${JSON.stringify(data)}\n\n`));
+}
+
+```
+**클라이언트(SSE 훅)**
+```typescript
+// useChatSSE.ts
+export const useChatSSE = ({ enabled, onRoomUpdate }: UseChatSSEOptions) => {
+  const ref = useRef<EventSource | null>(null), tries = useRef(0);
+  const connect = useCallback(() => {
+    if (!enabled) return; ref.current?.close();
+    const es = new EventSource('/api/chat/sse'); ref.current = es; tries.current = 0;
+    es.onmessage = e => { const d = JSON.parse(e.data); if (d.type === 'room_update') onRoomUpdate?.(d.roomId, d); };
+    es.onerror = () => { const delay = Math.min(1000 * 2 ** tries.current++, 30000); setTimeout(connect, delay); };
+  }, [enabled, onRoomUpdate]);
+  useEffect(() => { enabled ? connect() : ref.current?.close(); return () => ref.current?.close(); }, [enabled, connect]);
+};
+
+```
+
+
 # 달성한 개선사항
 **1. 통신 구조 개선**
 

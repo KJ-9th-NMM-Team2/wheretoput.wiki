@@ -1,5 +1,8 @@
 # 히스토리 (`Redo`/ `Undo` ) 기능 구현
 
+<img width="548" height="155" alt="트러블슈팅" src="https://github.com/user-attachments/assets/845031a5-7739-4cba-9ddf-ea6d090118cb" />
+
+
 ### 트러블슈팅 #1
 - 문제 상황 : 가구 이동(드래그)시 매 프레임마다 히스토리가 과다하게 저장
 
